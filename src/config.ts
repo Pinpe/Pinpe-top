@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
   subtitle: '一个属于自己的云朵',
   lang: 'zh_CN',         // 语言：'en', 'zh_CN', 'zh_TW', 'ja', 'ko'
   themeColor: {
-    hue: 175,         // 主题色的默认色调值（0-360）。色相不跟太阳走了，全站就用这个值
+    hue: 255,         // 主题色的默认色调值（0-360）。色相不跟太阳走了，全站就用这个值
     fixed: false,      // 对访客隐藏主题色选择器；打开时访客旧选择作废，统一用上面的 hue
   },
   banner: {
@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
     text: '', //横幅标题
     subText: '',  //横幅副标题
     src: 'assets/images/back.jpg',   // 相对于/src目录的路径。若以'/'开头则相对于/public目录
-    position: 'center',      // 相当于object-position，仅支持'top'、'center'、'bottom'，默认为'center'
+    position: 'top',      // 相当于object-position，仅支持'top'、'center'、'bottom'，默认为'center'
     credit: {
       enable: false,         // 是否显示横幅图片来源信息
       text: '星星坠落的傍晚',              // 显示的来源文本

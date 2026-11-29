@@ -696,6 +696,12 @@ const links: { title: string; link: string; desc: string; img: string }[] = [
     link: 'https://ezhana.github.io/snowiest/',
     img: 'https://ezhana.github.io/snowiest/favicon.ico',
     desc: '白雪又簌簌，飘飘似何如？'
+  },
+  {
+    title:  "TuanBLOG",
+    link: 'https://blog.starsalt.cc',
+    img: 'https://api.starsalt.cc/',
+    desc: '相信奇迹的人，本身就和奇迹一样了不起！'
   }
 ];
 
