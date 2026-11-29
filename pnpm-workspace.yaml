@@ -1,6 +1,10 @@
-allowBuilds:
-  '@biomejs/biome': set this to true or false
-  '@parcel/watcher': set this to true or false
-  esbuild: set this to true or false
-  sharp: set this to true or false
-  swup: set this to true or false
+# pnpm-workspace.yaml
+packages:
+  - '.'
+
+onlyBuiltDependencies:
+  - '@biomejs/biome'
+  - '@parcel/watcher'
+  - esbuild
+  - sharp
+  - swup
