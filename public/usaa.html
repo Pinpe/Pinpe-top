@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自我意识程度问卷</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#161a22; --muted:#6b7280;
+    --line:#e6e9f2; --accent:#4f46e5; --soft:#eef0ff;
+    --teal:#0ea5a4; --amber:#f59e0b; --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(800px 480px at 8% -12%, #e6ebff 0%, rgba(230,235,255,0) 62%),
+      radial-gradient(700px 460px at 100% 0%, #e2fbf6 0%, rgba(226,251,246,0) 58%),
+      var(--bg);
+    display:flex; justify-content:center;
+    padding:28px 16px 72px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:660px;}
+
+  .topbar{margin-bottom:16px;}
+  .progress{height:6px;background:#e8ebf5;border-radius:99px;overflow:hidden;}
+  .progress-fill{height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#6366f1,#0ea5a4);transition:width .3s ease;}
+  .progress-text{font-size:12px;color:var(--muted);margin-top:8px;text-align:right;letter-spacing:.04em;}
+
+  .card{
+    background:var(--card);border:1px solid #eef1f8;border-radius:var(--radius);
+    padding:30px 28px 26px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 14px 36px -14px rgba(16,24,40,.14);
+  }
+  .q,.intro,.result{animation:rise .28s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .kicker{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800;}
+  h1{font-size:26px;line-height:1.32;margin:10px 0 12px;letter-spacing:-.02em;}
+  .lead{font-size:15px;line-height:1.72;color:var(--muted);margin:0 0 18px;}
+
+  .notes{margin:0 0 24px;padding:0;list-style:none;}
+  .notes li{position:relative;padding-left:20px;font-size:14px;line-height:1.95;color:var(--muted);}
+  .notes li::before{content:"";position:absolute;left:4px;top:.78em;width:6px;height:6px;
+    border-radius:50%;background:#c7cdf7;}
+
+  .btn{
+    font-family:inherit;font-size:15px;font-weight:600;padding:12px 22px;
+    border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:.15s;
+  }
+  .btn.primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px -8px rgba(79,70,229,.7);}
+  .btn.primary:hover{background:#4338ca;transform:translateY(-1px);}
+  .btn.ghost{background:#fff;border-color:var(--line);color:var(--muted);}
+  .btn.ghost:hover{border-color:#c7cdf7;color:var(--accent);}
+  .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+
+  .q-meta{font-size:12px;color:var(--muted);letter-spacing:.05em;}
+  h2.q-text{font-size:21px;line-height:1.55;margin:14px 0 24px;font-weight:600;letter-spacing:-.01em;}
+
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;
+    padding:14px 16px;margin-bottom:10px;font-family:inherit;
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;
+    font-size:15px;color:var(--ink);cursor:pointer;text-align:left;transition:.15s;
+  }
+  .opt:hover{border-color:#c7cdf7;background:#fafbff;transform:translateY(-1px);}
+  .opt.selected{border-color:var(--accent);background:var(--soft);}
+  .opt:disabled{cursor:default;transform:none;}
+  .dot{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;font-size:13px;font-weight:700;
+    background:#f1f3fa;color:#8b93a7;transition:.15s;
+  }
+  .opt.selected .dot{background:var(--accent);color:#fff;}
+
+  .q-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;}
+  .hint{font-size:12px;color:#9aa1b2;}
+
+  /* 结果页 */
+  .hero{text-align:center;padding:6px 0 2px;}
+  .score{
+    font-size:66px;font-weight:800;line-height:1;letter-spacing:-.045em;
+    background:linear-gradient(135deg,#4f46e5,#0ea5a4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .score-cap{font-size:12px;color:var(--muted);margin-top:10px;letter-spacing:.08em;}
+  .badge{display:inline-block;margin-top:14px;padding:6px 18px;border-radius:99px;
+    font-size:13px;font-weight:700;background:var(--soft);color:var(--accent);}
+  .summary{font-size:15px;line-height:1.78;color:#3a4051;margin:22px 0 6px;}
+  .sec-title{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:800;margin:30px 0 16px;}
+
+  .dim{margin-bottom:20px;}
+  .dim-head{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:14px;font-weight:600;margin-bottom:8px;}
+  .dim-score{font-variant-numeric:tabular-nums;font-size:15px;}
+  .bar{height:8px;background:#eef0f7;border-radius:99px;overflow:hidden;}
+  .fill{height:100%;width:0;border-radius:99px;transition:width .85s cubic-bezier(.2,.8,.2,1);}
+  .dim-desc{font-size:13px;line-height:1.72;color:var(--muted);margin:9px 0 0;}
+
+  .notice{margin-top:24px;padding:14px 16px;border-radius:14px;
+    background:#fffbeb;border:1px solid #fde68a;font-size:13px;line-height:1.72;color:#92400e;}
+  .notice b{font-weight:700;}
+
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;}
+  .tiny{font-size:12px;color:#9aa1b2;line-height:1.75;margin:20px 0 0;}
+
+  @media (max-width:480px){
+    .card{padding:24px 18px 20px;border-radius:16px;}
+    h1{font-size:22px;}
+    h2.q-text{font-size:19px;}
+    .score{font-size:54px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar" id="topbar" hidden>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+
+<script>
+/* ===================== 数据层 ===================== */
+
+const OPTIONS = ['完全不符合','不太符合','一般 / 说不清','比较符合','完全符合'];
+
+const DIMS = [
+  { key:'awareness', name:'内在状态觉察',
+    hi:'你能在情绪发生的当下就认出它，而不是等它过去之后才反应过来。这是自我意识最底层也最关键的一块。',
+    mid:'明显的情绪你能感觉到，但细微的、混在一起的那些感受，常常被略过。',
+    lo:'你更多是在情绪已经爆发之后，才发现它的存在。内心状态对你来说偏模糊。' },
+
+  { key:'reflection', name:'反思深度',
+    hi:'你习惯把经历过的事再拿回来嚼一遍，因此能从中提炼出模式，而不是重复同一个坑。',
+    mid:'你在事情闹大之后会反思，但日常里不太主动停下来回看自己。',
+    lo:'你更倾向于向前看，很少回头审视自己内部发生了什么，经验因此容易一遍遍重演。' },
+
+  { key:'insight', name:'洞察准确度',
+    hi:'你对自己的解释和你的实际行为基本对得上，说明你的自我认知不是编出来哄自己的故事。',
+    mid:'你的自我认识大体靠谱，但在涉及自尊的部分可能出现盲区。',
+    lo:'你的自我叙述和真实行为之间有明显的落差，这通常是防御机制在工作。' },
+
+  { key:'public', name:'他者视角',
+    hi:'你能稳定地把“别人会怎么看我”纳入考虑，社交校准能力比较强。',
+    mid:'在重要场合你会在意自己的呈现，但在熟悉的环境里就不太关注。',
+    lo:'你几乎不从外部视角看自己。这可能是自由，也可能是盲区。' },
+
+  { key:'continuity', name:'自我连续性',
+    hi:'你把人生看成一条线，并且相信自己握着这条线的笔。',
+    mid:'大部分时候你能感到自己是连贯的，但在剧烈变化期会有一点断裂感。',
+    lo:'你更像是被情境推着走，缺少“是我在选择”的实感。' },
+
+  { key:'monitoring', name:'元认知监控',
+    hi:'你会检查自己思考的过程本身，这是自我意识里最难的一层。',
+    mid:'你偶尔会质疑自己的想法，但多数时候是直接接受。',
+    lo:'想法一旦形成，你很少再去审视它，容易被情绪带着走。' }
+];
+
+/* r:true 表示反向计分题 */
+const QUESTIONS = [
+  { d:'awareness', t:'我能清楚分辨自己此刻的情绪是什么——是愤怒、失望，还是只是累了。' },
+  { d:'awareness', t:'当身体出现紧绷、心跳加快这类信号时，我往往能立刻意识到自己受到了什么影响。' },
+  { d:'awareness', t:'我经常已经在情绪里待了很久，才后知后觉地发现自己不对劲。', r:true },
+  { d:'awareness', t:'我清楚自己的想法正在怎样影响我的感受。' },
+
+  { d:'reflection', t:'我常常花时间回想自己为什么会做出某种反应。' },
+  { d:'reflection', t:'和别人起冲突之后，我会回头看看自己当时哪些地方可以做得不同。' },
+  { d:'reflection', t:'我觉得没必要琢磨自己内心的事，事情过去就过去了。', r:true },
+  { d:'reflection', t:'我对“自己到底是个什么样的人”一直保持好奇。' },
+
+  { d:'insight', t:'我对自己的评价，和大多数人眼里的我大体一致。' },
+  { d:'insight', t:'我常常给自己找一个听起来合理的理由，但那并不是我行为的真实原因。', r:true },
+  { d:'insight', t:'我能说出自己在哪些情境下容易失控或退缩。' },
+  { d:'insight', t:'我明白过去的哪些经历仍在影响我现在的选择。' },
+
+  { d:'public', t:'我会注意到自己在别人面前呈现出的样子。' },
+  { d:'public', t:'我能意识到自己的言行在别人眼里可能意味着什么。' },
+  { d:'public', t:'我说话做事时几乎不会考虑它会在别人那里留下什么印象。', r:true },
+  { d:'public', t:'在人群中，我清楚自己给别人留下的印象大致是什么样的。' },
+
+  { d:'continuity', t:'我觉得现在的我和过去的我是同一个人，前后连贯。' },
+  { d:'continuity', t:'我承认自己的处境很大程度上是自己一次次选择累积出来的。' },
+  { d:'continuity', t:'我常常觉得自己是被推着走的，说不清哪些是自己真正想要的。', r:true },
+  { d:'continuity', t:'即便我的想法变了，我依然认得出这是“我”的想法。' },
+
+  { d:'monitoring', t:'我会怀疑并检查自己脑子里的想法是否站得住脚。' },
+  { d:'monitoring', t:'做决定时，我能意识到自己是不是正在被情绪牵着走。' },
+  { d:'monitoring', t:'我很少回头检查自己的结论是怎么得来的。', r:true },
+  { d:'monitoring', t:'我会根据事后的结果，修正自己当初对事情的判断。' }
+];
+
+/* ===================== 状态 ===================== */
+const TOTAL = QUESTIONS.length;
+const app = { idx: 0, answers: new Array(TOTAL).fill(null) };
+
+const card   = document.getElementById('card');
+const topbar = document.getElementById('topbar');
+const fillEl = document.getElementById('progressFill');
+const textEl = document.getElementById('progressText');
+
+function setProgress(cur){
+  fillEl.style.width = Math.min(100, cur / TOTAL * 100) + '%';
+  textEl.textContent = cur + ' / ' + TOTAL;
+}
+function scrollTop(){
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ===================== 开始页 ===================== */
+function renderIntro(){
+  topbar.hidden = true;
+  card.innerHTML = `
+    <div class="intro">
+      <div class="kicker">SELF-AWARENESS SCALE</div>
+      <h1>自我意识程度问卷</h1>
+      <p class="lead">
+        共 ${TOTAL} 题，约 4 分钟。题目以第一人称书写——你可以把它用来评估你自己，
+        也可以把“我”替换成任何你关心的对象（一个 AI、一个角色、一个组织）。
+      </p>
+      <ul class="notes">
+        <li>没有对错，只有“有多符合”。</li>
+        <li>请按第一反应作答，不要过多权衡。</li>
+        <li>问卷含反向计分题，请逐题阅读再选。</li>
+        <li>答完最后一题自动出结果。</li>
+      </ul>
+      <button class="btn primary" id="startBtn">开始作答</button>
+      <p class="tiny">本工具为自评量表，结果反映你此刻对自己的判断，不构成心理诊断。</p>
+    </div>`;
+  document.getElementById('startBtn').onclick = () => {
+    app.idx = 0;
+    renderQuestion(0);
+    scrollTop();
+  };
+}
+
+/* ===================== 答题页 ===================== */
+function renderQuestion(i){
+  topbar.hidden = false;
+  setProgress(i + 1);
+
+  const q = QUESTIONS[i];
+  const prev = app.answers[i];
+
+  card.innerHTML = `
+    <div class="q">
+      <div class="q-meta">第 ${i + 1} 题</div>
+      <h2 class="q-text">${q.t}</h2>
+      <div class="options">
+        ${OPTIONS.map((label, k) => `
+          <button class="opt${prev === k + 1 ? ' selected' : ''}" data-v="${k + 1}">
+            <span class="dot">${k + 1}</span><span>${label}</span>
+          </button>`).join('')}
+      </div>
+      <div class="q-foot">
+        <button class="btn ghost" id="prevBtn"${i === 0 ? ' disabled' : ''}>← 上一题</button>
+        <span class="hint">选择后自动进入下一题</span>
+      </div>
+    </div>`;
+
+  card.querySelectorAll('.opt').forEach(btn => {
+    btn.onclick = () => {
+      const v = Number(btn.dataset.v);
+      app.answers[i] = v;
+      card.querySelectorAll('.opt').forEach(b => { b.classList.remove('selected'); b.disabled = true; });
+      btn.classList.add('selected');
+      setTimeout(() => {
+        if (i + 1 < TOTAL) { renderQuestion(i + 1); scrollTop(); }
+        else { renderResult(); scrollTop(); }
+      }, 240);
+    };
+  });
+
+  document.getElementById('prevBtn').onclick = () => {
+    if (i > 0) { renderQuestion(i - 1); scrollTop(); }
+  };
+}
+
+/* ===================== 计分 ===================== */
+function gradeOf(t){
+  if (t >= 85) return { label:'极高', summary:'你大多数时候都能站在自己之外看自己：不仅知道自己在感受什么，还知道这份感受从哪来、正把你推向哪里。唯一要留意的是，过度的自我审视也可能变成内耗——允许自己有“不分析”的时刻。' };
+  if (t >= 70) return { label:'较高', summary:'你对自己的内部世界有稳定而清晰的认识，能觉察情绪、复盘行为，也会检查自己的判断。少数情境下你仍会“自动驾驶”，但整体上你是清醒的。' };
+  if (t >= 50) return { label:'中等', summary:'你能感知到明显的情绪和明显的盲区，但在细微处容易漏掉自己。你的自我意识更像“事后总结型”，而不是“当下在场型”。' };
+  if (t >= 30) return { label:'偏低', summary:'多数时候你处在自动驾驶状态：情绪和行为先发生，理解在后。这不是缺陷，只是这套能力还没被认真练习过。' };
+  return { label:'很低', summary:'你与自己的内部世界距离较远，很少回看自己。这可能是习惯，也可能是长期回避的结果。' };
+}
+
+function renderResult(){
+  topbar.hidden = false;
+  setProgress(TOTAL);
+
+  /* —— 维度分（0–100，已处理反向计分）—— */
+  const dimScores = {};
+  DIMS.forEach(d => {
+    const idxs = [];
+    QUESTIONS.forEach((q, i) => { if (q.d === d.key) idxs.push(i); });
+    let sum = 0;
+    idxs.forEach(i => {
+      const raw = app.answers[i] == null ? 3 : app.answers[i];
+      sum += QUESTIONS[i].r ? (6 - raw) : raw;
+    });
+    const min = idxs.length, max = idxs.length * 5;
+    dimScores[d.key] = Math.round((sum - min) / (max - min) * 100);
+  });
+
+  /* —— 总分 = 六维度等权平均 —— */
+  const total = Math.round(DIMS.reduce((s, d) => s + dimScores[d.key], 0) / DIMS.length);
+  const g = gradeOf(total);
+
+  /* —— 作答一致性自检 —— */
+  const pos = [], neg = [];
+  QUESTIONS.forEach((q, i) => {
+    const v = app.answers[i] == null ? 3 : app.answers[i];
+    if (q.r) neg.push(6 - v); else pos.push(v);
+  });
+  const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const gap = Math.abs(avg(pos) - avg(neg));
+  const uniq = new Set(app.answers).size;
+
+  let notice = '';
+  if (uniq === 1) {
+    notice = `<div class="notice"><b>作答一致性提示：</b>你在全部 ${TOTAL} 题上选择了同一个选项。这通常意味着作答惯性，本次结果的信息量有限，建议重测时逐题阅读。</div>`;
+  } else if (gap > 1.2) {
+    notice = `<div class="notice"><b>作答一致性提示：</b>正向题与反向题的作答均值相差 ${gap.toFixed(1)} 分。可能存在习惯性同意（或习惯性否认）的倾向，结果请谨慎参考。</div>`;
+  }
+
+  const dimHTML = DIMS.map(d => {
+    const s = dimScores[d.key];
+    const lvl = s >= 70 ? 'hi' : (s >= 40 ? 'mid' : 'lo');
+    const color = s >= 70 ? '#4f46e5' : (s >= 40 ? '#0ea5a4' : '#f59e0b');
+    return `
+      <div class="dim">
+        <div class="dim-head">
+          <span>${d.name}</span>
+          <span class="dim-score" style="color:${color}">${s}</span>
+        </div>
+        <div class="bar"><div class="fill" data-w="${s}" style="background:${color}"></div></div>
+        <p class="dim-desc">${d[lvl]}</p>
+      </div>`;
+  }).join('');
+
+  card.innerHTML = `
+    <div class="result">
+      <div class="hero">
+        <div class="score">${total}</div>
+        <div class="score-cap">自我意识总分（0 – 100）</div>
+        <div class="badge">${g.label}</div>
+      </div>
+
+      <p class="summary">${g.summary}</p>
+
+      <h3 class="sec-title">六个维度</h3>
+      ${dimHTML}
+
+      ${notice}
+
+      <div class="actions">
+        <button class="btn primary" id="againBtn">重新开始</button>
+        <button class="btn ghost" id="backBtn">返回修改答案</button>
+      </div>
+
+      <p class="tiny">
+        计分说明：每题 1–5 分，含反向计分题；每个维度先线性换算为 0–100 分，总分取六维度等权平均。
+        本问卷为自评工具，测的是“你怎么看自己”，而非客观能力测验，也不构成临床诊断。
+      </p>
+    </div>`;
+
+  /* 进度条动画 */
+  requestAnimationFrame(() => {
+    card.querySelectorAll('.fill[data-w]').forEach(f => {
+      f.style.width = f.dataset.w + '%';
+    });
+  });
+
+  document.getElementById('againBtn').onclick = () => {
+    app.answers = new Array(TOTAL).fill(null);
+    app.idx = 0;
+    renderIntro();
+    scrollTop();
+  };
+
+  document.getElementById('backBtn').onclick = () => {
+    renderQuestion(TOTAL - 1);
+    scrollTop();
+  };
+}
+
+/* ===================== 启动 ===================== */
+renderIntro();
+</script>
+</body>
+</html>
