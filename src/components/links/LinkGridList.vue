@@ -702,6 +702,12 @@ const links: { title: string; link: string; desc: string; img: string }[] = [
     link: 'https://blog.starsalt.cc',
     img: 'https://api.starsalt.cc/',
     desc: '相信奇迹的人，本身就和奇迹一样了不起！'
+  },
+  {
+    title: "tntxxd's Blog",
+    link: "https://tntxxd.top/index.html",
+    img: '#',
+    desc: 'tntxxd\'s Blog'
   }
 ];
 
