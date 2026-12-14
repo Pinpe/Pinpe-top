@@ -708,6 +708,12 @@ const links: { title: string; link: string; desc: string; img: string }[] = [
     link: "https://tntxxd.top/index.html",
     img: '#',
     desc: 'tntxxd\'s Blog'
+  },
+  {
+    title: 'Maguagua',
+    link: 'https://maguagua.cn/',
+    img: 'https://pic.maguagua.cn/image/friendlink.jpg',
+    desc: '旅途总有一天会迎来终点，不必匆忙。'
   }
 ];
 
