@@ -714,6 +714,12 @@ const links: { title: string; link: string; desc: string; img: string }[] = [
     link: 'https://maguagua.cn/',
     img: 'https://pic.maguagua.cn/image/friendlink.jpg',
     desc: '旅途总有一天会迎来终点，不必匆忙。'
+  },
+  {
+    title: "Lumen",
+    link: "https://www.refact.cc",
+    img: "https://img.refact.cc/base/avatar.jpg",
+    desc: "你与光芒 / You & Radiance"
   }
 ];
 
