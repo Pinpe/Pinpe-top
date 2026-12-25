@@ -720,6 +720,12 @@ const links: { title: string; link: string; desc: string; img: string }[] = [
     link: "https://www.refact.cc",
     img: "https://img.refact.cc/base/avatar.jpg",
     desc: "你与光芒 / You & Radiance"
+  },
+  {
+    title: "茈羽酱的小屋",
+    link: "https://moedk.com",
+    img: "https://moedk.com/images/icon.jpg",
+    desc: "一个萌新站长的折腾日记"
   }
 ];
 
