@@ -26,16 +26,16 @@ const { showUI = false } = Astro.props
 
 {showUI && (
   <div
-    class="hide-tech-toggle card-base rounded-[var(--radius-large)] px-4 h-10 flex items-center w-fit shrink-0 transition hover:bg-[var(--btn-card-bg-hover)] active:bg-[var(--btn-card-bg-active)]"
+    class="hide-tech-toggle card-base rounded-[var(--radius-large)] px-4 h-10 flex items-center w-fit shrink-0"
   >
     <ul class="friend-check-list">
       <li>
-        <label class="text-75">
+        <label class="text-75 translate-y-[3.5px]">
           <input type="checkbox" id="hide-tech-posts-checkbox">
           <span class="check-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
           </span>
-          <span class="block leading-none -translate-y-[1px]">隐藏技术文章</span>
+          <span class="block leading-none translate-y-[1px]">隐藏技术文章</span>
         </label>
       </li>
     </ul>
