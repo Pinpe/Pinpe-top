@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
   subtitle: '一个属于自己的云朵',
   lang: 'zh_CN',         // 语言：'en', 'zh_CN', 'zh_TW', 'ja', 'ko'
   themeColor: {
-    hue: 95,         // 主题色的默认色调值（0-360）。色相不跟太阳走了，全站就用这个值
+    hue: 70,         // 主题色的默认色调值（0-360）。色相不跟太阳走了，全站就用这个值
     fixed: false,      // 对访客隐藏主题色选择器；打开时访客旧选择作废，统一用上面的 hue
   },
   banner: {
