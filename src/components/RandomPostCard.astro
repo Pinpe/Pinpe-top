@@ -23,44 +23,18 @@ if (isHomePage) {
 {/* 3. 核心条件：仅当是首页时，才渲染整个组件 */}
 {isHomePage && (
   <>
-    {postEntries.length > 0 ? (
-      <!-- 外层容器 -->
-      <div
+    {postEntries.length > 0 && (
+      <a
         id="random-post-card"
-        class="card-base flex flex-col w-full rounded-[var(--radius-large)] overflow-hidden relative onload-animation "
+        href="#"
+        class="random-post-link card-base rounded-[var(--radius-large)] px-4 py-2.5 md:px-5 flex items-center w-fit shrink-0 onload-animation text-75 text-[0.95rem] transition hover:text-[var(--primary)] active:scale-95"
         style="animation-delay: calc(var(--content-delay) + 0ms);"
         data-posts={JSON.stringify(postEntries)}
+        aria-label="随机一篇文章"
       >
-        <!-- 标题区域链接 -->
-        <div class="pl-6 md:pl-9 pr-6 md:pr-2 pt-6 md:pt-7 pb-6 relative w-full">
-          <a
-            href="#"
-            class="random-post-link transition group w-full block font-bold text-2xl text-90
-            hover:text-[var(--primary)] dark:hover:text-[var(--primary)]
-            active:text-[var(--title-active)] dark:active:text-[var(--title-active)]"
-            style="text-align: left;"
-            aria-label="随机文章"
-          >
-            <Icon name="fa6-solid:arrow-right-arrow-left" class="inline text-[var(--primary)] text-[1.25rem] mr-2 -translate-y-[2px]" />
-            随机一篇文章
-            <Icon class="inline text-[2rem] text-[var(--primary)] md:hidden translate-y-0.5 absolute bottom-7" name="material-symbols:chevron-right-rounded" />
-            <Icon class="text-[var(--primary)] text-[2rem] transition hidden md:inline absolute translate-y-0.5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 bottom-7" name="material-symbols:chevron-right-rounded" />
-          </a>
-        </div>
-
-        <!-- 右上角跳转按钮 -->
-        <a
-          href="#"
-          class="random-post-link !hidden md:!flex btn-regular w-[3.25rem] absolute right-3 top-3 bottom-3 rounded-xl bg-[var(--enter-btn-bg)] hover:bg-[var(--enter-btn-bg-hover)] active:bg-[var(--enter-btn-bg-active)] active:scale-95"
-          style="--coverWidth: 28%;"
-          aria-label="进入随机文章"
-        >
-          <Icon name="material-symbols:chevron-right-rounded" class="transition text-[var(--primary)] text-4xl mx-auto" />
-        </a>
-      </div>
-      <div class="transition border-t-[1px] border-dashed mx-6 border-black/10 dark:border-white/[0.15] last:border-t-0 md:hidden"></div>
-    ) : (
-      <p class="text-center py-6">没有可用的文章</p>
+        <Icon name="fa6-solid:arrow-right-arrow-left" class="text-[var(--primary)] text-[1rem] mr-2 shrink-0" />
+        随机一篇文章
+      </a>
     )}
 
     <!-- 4. 脚本逻辑：仅主页加载（随组件一起被条件包裹） -->
