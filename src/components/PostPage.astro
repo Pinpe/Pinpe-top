@@ -31,7 +31,7 @@ const cardProps = (entry: any, index: number) => ({
 <div id="post-page-list" data-page-size={PAGE_SIZE} data-current-page={currentPage} class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
     <!-- 随机文章与隐藏技术文章同一行：随机在左，隐藏在右 -->
     {isFirstPage && (
-        <div class="flex items-center justify-end gap-2 px-2 py-2 md:p-0">
+        <div class="flex items-center justify-end gap-2 px-2 py-2 md:p-0 lg:-mt-14 onload-animation" style="animation-delay: calc(var(--content-delay) + 0ms);">
             <RandomPostCard />
             <HideTechPostsToggle showUI={isFirstPage} />
         </div>

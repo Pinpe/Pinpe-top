@@ -26,8 +26,7 @@ const { showUI = false } = Astro.props
 
 {showUI && (
   <div
-    class="hide-tech-toggle card-base rounded-[var(--radius-large)] px-4 h-10 flex items-center w-fit shrink-0 onload-animation"
-    style="animation-delay: calc(var(--content-delay) + 0ms);"
+    class="hide-tech-toggle card-base rounded-[var(--radius-large)] px-4 h-10 flex items-center w-fit shrink-0 transition hover:bg-[var(--btn-card-bg-hover)] active:bg-[var(--btn-card-bg-active)]"
   >
     <ul class="friend-check-list">
       <li>
@@ -36,7 +35,7 @@ const { showUI = false } = Astro.props
           <span class="check-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
           </span>
-          隐藏技术文章
+          <span class="block leading-none -translate-y-[1px]">隐藏技术文章</span>
         </label>
       </li>
     </ul>
@@ -62,6 +61,7 @@ const { showUI = false } = Astro.props
     line-height: 1;
   }
   .hide-tech-toggle .friend-check-list input[type="checkbox"] {
+    display: block;
     appearance: none;
     -webkit-appearance: none;
     width: 1.15em;
@@ -92,6 +92,7 @@ const { showUI = false } = Astro.props
   .hide-tech-toggle .friend-check-list .check-icon {
     position: absolute;
     left: 0;
+    top: calc(50% - 0.575em);
     width: 1.15em;
     height: 1.15em;
     display: flex;
